@@ -1,0 +1,124 @@
+<main
+  class="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 px-4 py-12 text-slate-100 sm:px-6"
+>
+  <section
+    aria-labelledby="create-account-title"
+    class="w-full max-w-md rounded-2xl border border-blue-800/60 bg-slate-900/80 p-6 shadow-2xl shadow-blue-950/40 backdrop-blur sm:p-8"
+  >
+    <div class="mb-8 text-center">
+      <h1 id="create-account-title" class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+        Crie sua conta
+      </h1>
+      <p class="mt-2 text-sm text-slate-400">Preencha seus dados para começar.</p>
+    </div>
+
+    @if(mensagemSucesso()) {
+      <div class="mb-4 rounded-lg bg-green-100 px-4 py-3 text-sm text-green-700" role="alert">
+        <span class="block sm:inline">{{ mensagemSucesso() }}</span>
+      </div>
+    }
+    @else if(mensagemErro()) {
+      <div class="mb-4 rounded-lg bg-red-100 px-4 py-3 text-sm text-red-700" role="alert">
+        <span class="block sm:inline">{{ mensagemErro() }}</span>
+      </div>
+    }
+
+    <form [formGroup]="formCriarUsuario" (ngSubmit)="criarUsuario()" class="space-y-5">
+      <div>
+        <label for="nome" class="mb-2 block text-sm font-medium text-slate-200">Nome</label>
+        <input
+          id="nome"
+          name="nome"
+          formControlName="nome"
+          type="text"
+          autocomplete="name"
+          placeholder="Seu nome"
+          required
+          class="w-full rounded-lg border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/30"
+        />
+      </div>
+
+      @if(formCriarUsuario.get('nome')?.touched && formCriarUsuario.get('nome')?.invalid) {
+        <div class="text-sm text-red-500">
+          @if(formCriarUsuario.get('nome')?.errors?.['required']) {
+            <span>O campo nome é obrigatório.</span>
+          }
+          @if(formCriarUsuario.get('nome')?.errors?.['minlength']) {
+            <span>O nome deve ter pelo menos 6 caracteres.</span>
+          }
+        </div>
+      }
+
+      <div>
+        <label for="email" class="mb-2 block text-sm font-medium text-slate-200">E-mail</label>
+        <input
+          id="email"
+          name="email"
+          formControlName="email"
+          type="email"
+          autocomplete="email"
+          placeholder="voce@exemplo.com"
+          required
+          class="w-full rounded-lg border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/30"
+        />
+      </div>
+
+      @if(formCriarUsuario.get('email')?.touched && formCriarUsuario.get('email')?.invalid) {
+        <div class="text-sm text-red-500">
+          @if(formCriarUsuario.get('email')?.errors?.['required']) {
+            <span>O campo email é obrigatório.</span>
+          }
+          @if(formCriarUsuario.get('email')?.errors?.['email']) {
+            <span>O campo email deve ser um endereço de e-mail válido.</span>
+          }
+        </div>
+      }
+
+      <div>
+        <label for="senha" class="mb-2 block text-sm font-medium text-slate-200">Senha</label>
+        <input
+          id="senha"
+          name="senha"
+          formControlName="senha"
+          type="password"
+          autocomplete="new-password"
+          placeholder="Crie uma senha"
+          required
+          class="w-full rounded-lg border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-blue-400 focus:ring-2 focus:ring-blue-400/30"
+        />
+      </div>
+
+      @if(formCriarUsuario.get('senha')?.touched && formCriarUsuario.get('senha')?.invalid) {
+        <div class="text-sm text-red-500">
+          @if(formCriarUsuario.get('senha')?.errors?.['required']) {
+            <span>O campo senha é obrigatório.</span>
+          }
+          @if(formCriarUsuario.get('senha')?.errors?.['pattern']) {
+            <span>A senha deve ter pelo menos 8 caracteres, incluindo letras maiúsculas, minúsculas, números e caracteres especiais.</span>
+          }
+        </div>
+      }
+
+      <button
+        type="submit"
+        [disabled]="formCriarUsuario.invalid"
+        class="w-full rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white
+              shadow-lg shadow-blue-950/30 transition
+              enabled:hover:bg-blue-500
+              disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400 disabled:shadow-none
+              focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+      >
+        Criar conta
+      </button>
+    </form>
+
+    <p class="mt-7 text-center text-sm text-slate-400">
+      <a
+        href="/"
+        class="font-semibold text-blue-300 underline-offset-4 transition hover:text-blue-200 hover:underline"
+      >
+        Voltar para a página inicial
+      </a>
+    </p>
+  </section>
+</main>

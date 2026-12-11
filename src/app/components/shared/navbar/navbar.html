@@ -1,0 +1,44 @@
+<header class="border-b border-blue-800/60 bg-slate-900/80 shadow-lg shadow-blue-950/20 backdrop-blur">
+    <nav
+      aria-label="Navegação principal"
+      class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
+    >
+      <a href="/dashboard" class="text-xl font-bold tracking-tight text-white">WebAgenda</a>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+        <a
+          href="/cadastrar-tarefa"
+          class="text-sm font-medium text-slate-300 transition hover:text-blue-300"
+        >
+          Cadastro de tarefas
+        </a>
+        <a
+          href="/consultar-tarefas"
+          class="text-sm font-medium text-slate-300 transition hover:text-blue-300"
+        >
+          Consulta de tarefas
+        </a>
+        <div
+          class="flex min-w-0 flex-col border-t border-slate-700/60 pt-3 text-right sm:border-l sm:border-t-0 sm:border-slate-700/60 sm:px-4 sm:pt-0"
+        >
+          <span class="truncate text-sm font-semibold text-white">
+            {{ nomeUsuario() }}
+          </span>
+          <span class="truncate text-xs text-slate-400">
+            {{ emailUsuario() }}
+          </span>
+          <span class="mt-1 self-end rounded-full border border-blue-400/30 bg-blue-500/10 px-2 py-0.5 text-xs font-medium text-blue-200">
+            {{ perfilUsuario() }}
+          </span>
+        </div>
+        <div>
+          <button
+            (click)="logout()"
+            class="rounded-lg border border-blue-400/40 px-4 py-2 text-sm font-semibold text-blue-200 transition hover:bg-blue-500/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+          >
+            Sair
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
