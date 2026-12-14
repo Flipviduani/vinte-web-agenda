@@ -43,11 +43,12 @@ export class CadastrarTarefa {
 
     this.http.post('http://localhost:8083/api/v1/tarefas', this.formCadastro.value, {headers})
     .subscribe({
-      next: (response) => {
-        console.log(response);
+      next: () => {
+        this.mensagemSucesso.set('Tarefa cadastrada com sucesso na agenda!');
+        this.formCadastro.reset();
       },
       error: (e) => {
-        console.log(e.error);
+        this.mensagemErro.set('Falha ao cadastrar tarefa.');
       }
     });
   }
