@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Navbar } from '../../shared/navbar/navbar';
 import { CommonModule } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Component({
   imports: [
@@ -15,6 +16,11 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 })
 export class CadastrarTarefa {
 
+  private http = inject(HttpClient);
+
+  mensagemSucesso = signal ('');
+  mensagemErro = signal('');
+
   formCadastro = new FormGroup({
     nome : new FormControl('', [Validators.required]),
     data : new FormControl('', [Validators.required]),
@@ -25,7 +31,25 @@ export class CadastrarTarefa {
   });
 
   cadastrarTarefa(){
-    console.log(this.formCadastro.value);
+    const usuario = JSON.parse(sessionStorage.getItem('usuario')!);
+    this.formCadastro.get('usuario')?.setValue(usuario.email);
+
+    const headers = new HttpHeaders({
+      'Authorization' : 'Bearer ' + usuario.accessToken
+    });
+
+    this.mensagemSucesso.set('');
+    this.mensagemErro.set('');
+
+    this.http.post('http://localhost:8083/api/v1/tarefas', this.formCadastro.value, {headers})
+    .subscribe({
+      next: (response) => {
+        console.log(response);
+      },
+      error: (e) => {
+        console.log(e.error);
+      }
+    });
   }
 
 }
