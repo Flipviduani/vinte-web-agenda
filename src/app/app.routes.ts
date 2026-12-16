@@ -27,7 +27,7 @@ export const routes: Routes = [
         canActivate: [authGuard]
     },
     {
-        path: 'consultar-tarefa', //rota de navegação
+        path: 'consultar-tarefas', //rota de navegação
         component: ConsultarTarefas, //componente
         canActivate: [authGuard]
     },
